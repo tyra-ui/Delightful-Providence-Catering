@@ -97,11 +97,13 @@ const eventDate = document.getElementById("eventDate");
 
 function updateEarliestEventDate() {
     if (!eventDate) return;
-    const today = new Date();
-    const year = today.getFullYear();
-    const month = String(today.getMonth() + 1).padStart(2, "0");
-    const day = String(today.getDate()).padStart(2, "0");
-    eventDate.min = `${year}-${month}-${day}`;
+    const nairobiDate = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Africa/Nairobi",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date());
+    eventDate.min = nairobiDate;
 }
 
 if (bookingForm) {
